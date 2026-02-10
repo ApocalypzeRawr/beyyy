@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💕</title>
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(120deg, #ffd6e8, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #ff4f9a;
+}
+
+/* ===== FLOATING BACKGROUND ===== */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, #ffe6f2, transparent 40%),
+              radial-gradient(circle at 80% 80%, #ffd6e8, transparent 40%);
+  animation: bgMove 10s infinite alternate;
+  z-index: -2;
+}
+
+@keyframes bgMove {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+/* ===== CARD ===== */
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 30px 25px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(255,105,180,.25);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+  font-size: 40px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffb6d9;
+  margin: 15px 0;
+  animation: zoomIn 1.2s ease forwards;
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+button {
+  background: #ffb6d9;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #ff69b4;
+  transform: scale(1.05);
+}
+
+#surprise {
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.floating-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear forwards;
+  opacity: .8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 480px) {
+  img {
+    width: 160px;
+    height: 160px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<audio id="music" loop>
+  <source src="music/musik.mp3.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="card" id="page1">
+  <div class="heart">💗</div>
+  <h2>Hai Sayang 🤍</h2>
+
+  <img src="image/foto.jpg.jpeg" alt="Foto Kamu">
+
+  <p>
+    I made this special for u<br>
+    Cause ur so cute,<br>
+    and pretty asf 😭💗
+  </p>
+
+  <button onclick="goSurprise()">Klik kalo km kangen ak</button>
+
+  <p style="margin-top:15px;">— From ur future Engineer</p>
+</div>
+
+<div class="card" id="surprise">
+  <h2>Surpriseeee 🎁💖</h2>
+  <p>
+    Aku beneran bersyukur<br>
+    punya kamu 🤍<br><br>
+    I hope we can meet each other again hehe,<br>
+    FOR REAL.
+  </p>
+</div>
+
+<script>
+const music = document.getElementById("music");
+
+function goSurprise() {
+  document.getElementById("page1").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+  music.play();
+  startHearts();
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerText = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
